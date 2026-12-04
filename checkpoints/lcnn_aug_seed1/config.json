@@ -1,0 +1,19 @@
+{
+  "study_id": "8a91ac4edd8ec3ae",
+  "family": "lcnn",
+  "augmentation": "aug",
+  "seed": 1,
+  "world_size": 1,
+  "epochs_run": 20,
+  "epoch_cap": 30,
+  "batch_per_gpu": 128,
+  "best_epoch": 17,
+  "best_dev_eer": 0.052072120559741655,
+  "last_epoch_seconds": 13.44766547799918,
+  "total_train_seconds": 362.5108944190015,
+  "peak_gpu_gib": 13.315742492675781,
+  "parameters": 158210,
+  "finished": true,
+  "training_precision": "FP16",
+  "effective_lr": 0.0006
+}

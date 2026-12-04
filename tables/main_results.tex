@@ -1,0 +1,12 @@
+\begin{tabular}{lllrrrrrrrrrrrr}
+\toprule
+model & augmentation & run & asv_eer_pct & itw_eer_pct & itw_eer_low_pct & itw_eer_high_pct & gap_pp & asv_auc & itw_auc & parameters & best_epoch & training_hours & peak_gpu_gib & pilot_dev_clips_per_sec \\
+\midrule
+lcnn & noaug & lcnn_noaug_seed1 & 10.723000 & 63.710000 & 63.085000 & 64.272000 & 52.986000 & 0.959000 & 0.281000 & 158210 & 5 & 0.039000 & 1.553000 & 1877.919000 \\
+lcnn & aug & lcnn_aug_seed1 & 9.853000 & 40.581000 & 39.929000 & 41.165000 & 30.728000 & 0.965000 & 0.634000 & 158210 & 17 & 0.101000 & 13.316000 & 1877.919000 \\
+aasist & noaug & aasist_noaug_seed1 & 3.916000 & 41.090000 & 40.487000 & 41.659000 & 37.174000 & 0.993000 & 0.643000 & 297866 & 8 & 0.850000 & 22.673000 & 197.297000 \\
+aasist & aug & aasist_aug_seed1 & 2.504000 & 38.504000 & 37.908000 & 39.027000 & 35.999000 & 0.995000 & 0.668000 & 297866 & 8 & 0.864000 & 19.334000 & 197.297000 \\
+ssl & noaug & ssl_noaug_seed1 & 1.183000 & 10.162000 & 9.868000 & 10.501000 & 8.979000 & 0.999000 & 0.965000 & 315701659 & 7 & 0.596000 & 24.430000 & 502.362000 \\
+ssl & aug & ssl_aug_seed1 & 1.145000 & 18.329000 & 17.887000 & 18.770000 & 17.184000 & 0.998000 & 0.904000 & 315701659 & 7 & 0.670000 & 24.430000 & 502.362000 \\
+\bottomrule
+\end{tabular}

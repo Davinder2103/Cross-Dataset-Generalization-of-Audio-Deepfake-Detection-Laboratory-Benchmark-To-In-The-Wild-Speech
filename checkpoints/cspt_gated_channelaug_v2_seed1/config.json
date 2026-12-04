@@ -1,0 +1,21 @@
+{
+  "run": "cspt_gated_channelaug_v2_seed1",
+  "source": "cspt_gated_seed1/best.pt",
+  "source_sha256": "9eed5b3c7f879ba17dc533cbb70a88d6e34762831200a135bab7c2ac0ecb7d08",
+  "study_id": "8a91ac4edd8ec3ae",
+  "training": "aligned clean + saved RawBoost/codec/resampling bank",
+  "hp": {
+    "epoch_cap": 6,
+    "min_epochs": 2,
+    "patience": 2,
+    "batch_size": 64,
+    "lr": 5e-05,
+    "gate_weight": 0.2
+  },
+  "spec_id": "e3b1f7d062c1a103",
+  "parameters": 556675,
+  "epochs_run": 6,
+  "best_epoch": 5,
+  "best_dev_eer": 0.06161695447409732,
+  "finished": true
+}

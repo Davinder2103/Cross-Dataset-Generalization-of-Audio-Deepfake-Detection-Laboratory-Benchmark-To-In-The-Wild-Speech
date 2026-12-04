@@ -1,0 +1,5 @@
+dataset,total,bonafide,spoof
+train,25380,2580,22800
+dev,24844,2548,22296
+eval,71237,7355,63882
+itw,31779,19963,11816

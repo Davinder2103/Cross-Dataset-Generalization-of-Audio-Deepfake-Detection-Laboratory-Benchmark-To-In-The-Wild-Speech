@@ -1,0 +1,38 @@
+
+<h2>How the six baselines trained</h2>
+<p class="lede">Each epoch trained on ASVspoof train and scored the whole ASVspoof dev set. The checkpoint with the lowest dev EER was kept, and runs ended at the epoch cap or the configured early-stopping limit. Augmented runs are expected to keep a higher training loss, because their task is harder.</p>
+
+<div class="charts">
+  <figure><figcaption>Training loss (weighted cross-entropy)</figcaption><div class="canvas-box"><canvas id="loss" aria-label="Training loss per epoch"></canvas></div></figure>
+  <figure><figcaption>ASVspoof dev EER (%)</figcaption><div class="canvas-box"><canvas id="dev_eer" aria-label="Dev EER per epoch"></canvas></div></figure>
+</div>
+<div class="legend" id="history-legend"></div>
+
+<h2>Runs</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Detector</th><th>Training</th><th>Epochs run</th><th>Epoch cap</th><th>Best dev EER</th><th>Training time</th><th>Last epoch (min)</th></tr></thead>
+  <tbody>
+  {% for p in progress %}
+  <tr><td><span class="family f{{ p.slot }}">{{ p.name }}</span></td><td>{{ p.condition }}</td>
+    <td>{{ p.epochs_done }}</td><td class="muted">{{ p.epoch_cap }}</td><td>{{ '%.2f' % p.best_dev_eer_pct }} %</td>
+    <td>{{ '%.0f' % (p.measured_hours * 60) }} min</td><td>{{ '%.1f' % p.last_epoch_minutes }}</td></tr>
+  {% endfor %}
+  </tbody>
+  <caption>All saved training runs used one NVIDIA A100 80 GB (Google Colab). Runs ended at the epoch cap or the development-EER early-stopping limit. This is separate from the demo’s CPU inference device.</caption>
+</table>
+</div>
+
+<h2>Compute</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Detector</th><th>Parameters</th><th>Batch (auto-sized)</th><th>Pilot peak GPU memory</th><th>Pilot seconds per batch</th></tr></thead>
+  <tbody>
+  {% for p in pilot %}
+  <tr><td>{{ family[p.family] }}</td><td>{{ '{:,}'.format(p.parameter_count) }}</td><td>{{ p.batch_per_gpu }}</td>
+    <td>{{ '%.1f' % p.peak_gpu_gib }} GiB</td><td>{{ '%.2f' % p.train_step_s }}</td></tr>
+  {% endfor %}
+  </tbody>
+  <caption>Measurements from the saved batch-size pilot, not whole-run peaks. Batch sizes were selected within the configured memory budget; learning rates were scaled by the square root of the batch ratio.</caption>
+</table>
+</div>

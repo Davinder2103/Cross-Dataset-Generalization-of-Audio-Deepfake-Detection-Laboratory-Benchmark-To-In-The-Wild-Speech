@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.*
+torchaudio==2.11.*
+transformers
+safetensors
+flask
+soundfile
+scipy
+numpy
+pandas
+scikit-learn
+matplotlib

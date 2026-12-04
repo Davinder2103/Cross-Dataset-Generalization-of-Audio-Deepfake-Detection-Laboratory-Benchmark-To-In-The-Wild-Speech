@@ -1,0 +1,32 @@
+
+<h2>Baseline results on the two test sets</h2>
+<p class="lede">EER and AUC describe how well each detector ranks bona fide above spoofed speech at any threshold. A deployed detector, however, uses one fixed threshold, chosen here on ASVspoof dev. The tables below show what that frozen threshold does on each test set.</p>
+
+<h2>ROC curves</h2>
+<p>True positive rate (bona fide accepted) against false positive rate (spoof accepted). A curve hugging the top-left corner is better; the diagonal is chance. A curve below the diagonal means the scores are inverted on that data.</p>
+<div class="charts">
+  <figure><figcaption>ASVspoof 2019 eval</figcaption><div class="canvas-box"><canvas id="roc-asv_eval" aria-label="ROC curves on ASVspoof 2019 eval"></canvas></div></figure>
+  <figure><figcaption>In-the-Wild</figcaption><div class="canvas-box"><canvas id="roc-itw" aria-label="ROC curves on In-the-Wild"></canvas></div></figure>
+</div>
+<div class="legend" id="roc-legend"></div>
+
+<h2>Decisions at the ASVspoof dev threshold</h2>
+{% for dataset, title in [('asv_eval', 'ASVspoof 2019 eval'), ('itw', 'In-the-Wild')] %}
+<h3>{{ title }}</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Detector</th><th>Training</th><th>Accuracy (%)</th><th>Balanced acc. (%)</th><th>Precision (%)</th><th>Recall (%)</th><th>F1 (%)</th><th>Spoof rejected</th><th>Spoof accepted</th><th>Real rejected</th><th>Real accepted</th></tr></thead>
+  <tbody>
+  {% for m in metrics if m.dataset == dataset %}
+  <tr>
+    <td><span class="family f{{ m.slot }}">{{ m.name }}</span></td><td>{{ m.condition }}</td>
+    <td>{{ '%.1f' % (100 * m.accuracy) }}</td><td>{{ '%.1f' % (100 * m.balanced_accuracy) }}</td>
+    <td>{{ '%.1f' % (100 * m.precision) }}</td><td>{{ '%.1f' % (100 * m.recall) }}</td><td>{{ '%.1f' % (100 * m.f1) }}</td>
+    <td>{{ '{:,}'.format(m.tn) }}</td><td>{{ '{:,}'.format(m.fp) }}</td><td>{{ '{:,}'.format(m.fn) }}</td><td>{{ '{:,}'.format(m.tp) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+  <caption>Bona fide is the positive class. Precision and recall refer to accepting real speech.</caption>
+</table>
+</div>
+{% endfor %}

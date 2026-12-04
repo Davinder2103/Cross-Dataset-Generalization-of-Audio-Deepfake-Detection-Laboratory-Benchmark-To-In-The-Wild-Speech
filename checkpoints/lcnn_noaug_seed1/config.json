@@ -1,0 +1,17 @@
+{
+  "study_id": "8a91ac4edd8ec3ae",
+  "family": "lcnn",
+  "augmentation": "noaug",
+  "seed": 1,
+  "world_size": 1,
+  "epochs_run": 8,
+  "epoch_cap": 30,
+  "batch_per_gpu": 128,
+  "best_epoch": 5,
+  "best_dev_eer": 0.045133437990580894,
+  "last_epoch_seconds": 16.958863600999848,
+  "total_train_seconds": 140.07801683199887,
+  "peak_gpu_gib": 1.553483009338379,
+  "parameters": 158210,
+  "finished": true
+}

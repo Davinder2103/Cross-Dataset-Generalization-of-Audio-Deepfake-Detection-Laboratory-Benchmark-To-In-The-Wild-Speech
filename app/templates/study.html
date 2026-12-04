@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Study & results · Audio Deepfake Demo{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Study & results</h1><p class="lede">Six baseline configurations, the original CSPT pair, and the CSPT-v2 continuation.</p></div><a class="text-link" href="{{ url_for('overview') }}">Try the audio demo →</a></div>
+<nav class="section-nav" aria-label="Study sections"><a href="#comparison">Baselines</a><a href="#cspt-extension">CSPT extension</a><a href="#training">Training</a><a href="#datasets">Dataset analysis</a></nav>
+<section id="comparison" class="study-section">
+  <h2>Baseline comparison</h2><p>Lower EER is better. Gap = In-the-Wild EER − ASVspoof evaluation EER. These six baselines and the CSPT results below come from the same saved Colab outputs.</p>
+  <figure><figcaption>Laboratory and real-world error rates</figcaption><div class="canvas-box comparison-chart"><canvas id="gap-chart" role="img" aria-label="EER comparison for all six models, with exact values in the following table"></canvas></div></figure>
+  <div class="table-scroll"><table><thead><tr><th>Detector</th><th>Training</th><th>ASVspoof EER (%)</th><th>ITW EER (%)</th><th>ITW 95% CI (%)</th><th>Gap (pp)</th><th>ASV AUC</th><th>ITW AUC</th></tr></thead><tbody>{% for r in s.rows|sort(attribute='itw_eer_pct') %}<tr {% if r.run == s.best.run %}class="best"{% endif %}><td><span class="family f{{ r.slot }}">{{ r.name }}</span></td><td>{{ r.condition }}</td><td>{{ '%.2f' % r.asv_eer_pct }}</td><td>{{ '%.2f' % r.itw_eer_pct }}</td><td>{{ '%.1f–%.1f' % (r.itw_eer_low_pct, r.itw_eer_high_pct) }}</td><td>{{ '%+.1f' % r.gap_pp }}</td><td>{{ '%.3f' % r.asv_auc }}</td><td>{{ '%.3f' % r.itw_auc }}</td></tr>{% endfor %}</tbody><caption>Best In-the-Wild result is bold. One training seed per configuration; bootstrap intervals describe test-sample uncertainty, not variation between training seeds.</caption></table></div>
+  <details><summary>Findings and interpretation</summary><ul>{% for f in s.findings %}<li>{{ f }}</li>{% endfor %}</ul></details>
+  {% include "results.html" %}
+</section>
+<section id="cspt-extension" class="study-section">
+  <h2>Original model: Channel Stability Patch Transformer</h2>
+  <p>CSPT uses LFCC features, time and frequency attention, and an optional patch gate. The plain and gated variants were trained from scratch. CSPT-v2 continues the saved gated checkpoint with aligned clean and channel-augmented audio. The architecture has 556,675 parameters for gated and v2.</p>
+  {% if extension %}
+  <div class="table-scroll"><table>
+    <thead><tr><th>Configuration</th><th>ASVspoof EER (%)</th><th>In-the-Wild EER (%)</th><th>ASV AUC</th><th>ITW AUC</th><th>Best epoch</th></tr></thead>
+    <tbody>{% for r in extension if r.run in cspt_runs %}<tr {% if r.run.endswith('v2_seed1') %}class="best"{% endif %}>
+      <td>{{ cspt_runs[r.run][0] }}</td><td>{{ '%.2f' % r.asv_eer_pct }}</td><td>{{ '%.2f' % r.itw_eer_pct }}</td><td>{{ '%.3f' % r.asv_auc }}</td><td>{{ '%.3f' % r.itw_auc }}</td><td>{{ r.best_epoch }}</td>
+    </tr>{% endfor %}</tbody>
+    <caption>Saved Colab results for the three CSPT configurations. The v2 best epoch is its fifth continuation epoch, following the original gated training.</caption>
+  </table></div>
+  <p>CSPT-v2 improves In-the-Wild EER from 58.22% to 45.80%, but remains behind the strongest XLS-R baseline. Its In-the-Wild AUC is 0.563. The v2 result is exploratory because In-the-Wild results informed the refinement.</p>
+  <div class="plates">
+    <figure><figcaption>All nine saved configurations</figcaption><img src="{{ url_for('figure', name='all_nine_comparison.png') }}" alt="EER bars for six baselines, two original CSPT variants, and CSPT-v2 on both test sets"><p class="note">The baseline bars match the baseline table above. Lower EER is better.</p></figure>
+    <figure><figcaption>In-the-Wild ranking performance</figcaption><img src="{{ url_for('figure', name='cspt_v2_itw_roc.png') }}" alt="ROC curves for CSPT plain, CSPT gated, CSPT-v2, and XLS-R original"></figure>
+    <figure><figcaption>CSPT-v2 continuation training</figcaption><img src="{{ url_for('figure', name='cspt_v2_training.png') }}" alt="Six continuation epochs showing training loss and ASV development EER"></figure>
+  </div>
+  {% endif %}
+</section>
+<section id="training" class="study-section">{% include "training.html" %}</section>
+<section id="datasets" class="study-section">{% include "data.html" %}</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='charts.js') }}"></script>
+<script>drawGap({{ s.rows|tojson }}); drawRoc({{ url_for('api_roc')|tojson }}); drawHistory({{ url_for('api_history')|tojson }});</script>
+{% endblock %}

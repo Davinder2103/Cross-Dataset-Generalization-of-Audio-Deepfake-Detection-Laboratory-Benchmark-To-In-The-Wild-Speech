@@ -1,0 +1,19 @@
+{
+  "study_id": "8a91ac4edd8ec3ae",
+  "family": "ssl",
+  "augmentation": "aug",
+  "seed": 1,
+  "world_size": 1,
+  "epochs_run": 8,
+  "epoch_cap": 8,
+  "batch_per_gpu": 64,
+  "best_epoch": 7,
+  "best_dev_eer": 0.0030993398808565466,
+  "last_epoch_seconds": 391.83014800300043,
+  "total_train_seconds": 2413.427320671999,
+  "peak_gpu_gib": 24.429813385009766,
+  "parameters": 315701659,
+  "finished": true,
+  "training_precision": "FP16",
+  "effective_lr": 0.00032659863237109043
+}

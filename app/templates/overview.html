@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Analyse audio · Audio Deepfake Demo{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><h1>Analyse an audio recording</h1><p class="lede">One clip. Nine saved configurations, including the original CSPT and its channel-augmented continuation.</p></div>
+  <span class="device-label">Inference device: CPU</span>
+</div>
+
+<section class="model-bank" aria-labelledby="models-heading">
+  <div class="section-head"><div><h2 id="models-heading">Saved model checkpoints</h2><p class="note">Six baseline configurations and three CSPT configurations. Each loads its saved trained weights; this demo does not retrain.</p></div><button id="load-models" type="button" class="secondary">Load models</button></div>
+  <div class="model-strip" id="model-strip">
+    {% for r in runs %}<div class="model-state" data-run="{{ r.run }}"><span class="family f{{ r.slot }}">{{ r.name }}</span><span class="model-condition">{{ r.condition }}</span><span class="model-state-text">Not loaded</span></div>{% endfor %}
+  </div>
+  <p class="note" id="model-summary" role="status">Load the saved checkpoints now, or let analysis load them automatically. No training runs here.</p>
+</section>
+
+<section id="detector" aria-labelledby="input-heading">
+  <h2 id="input-heading" class="visually-hidden">Choose an audio recording</h2>
+  <form id="detect-form" enctype="multipart/form-data">
+    <div class="input-grid">
+      <div class="input-panel drop-zone" id="drop-zone">
+        <h2>Upload audio</h2><p>Drop a recording here, or choose a file.</p>
+        <label class="file-button" for="audio">Browse audio files</label>
+        <input class="visually-hidden" id="audio" name="audio" type="file" accept=".wav,.flac,.ogg,.mp3,.m4a,audio/*">
+        <p class="file-name" id="file-name">No file selected</p>
+        <p class="note">WAV, FLAC, OGG, MP3 or M4A · up to 50 MiB and 10 minutes.<br>Some formats require ffmpeg on the server.</p>
+      </div>
+      <div class="input-panel">
+        <h2>Try a dataset sample</h2><p>Listen to held-out clips with verified real/fake labels.</p>
+        <div class="filter-row"><label>Dataset<select id="sample-dataset"><option value="all">Both datasets</option><option value="ASVspoof 2019 eval">ASVspoof 2019 eval</option><option value="In-the-Wild">In-the-Wild</option></select></label><label>Label<select id="sample-label"><option value="all">Real and fake</option><option value="bonafide">Real</option><option value="spoof">Fake</option></select></label></div>
+        <label for="demo">Audio sample</label><select id="demo" name="demo"><option value="">Choose a sample…</option></select>
+        <p class="note">{{ demos|length }} samples available. Sample labels come from dataset metadata.</p>
+      </div>
+    </div>
+    <div id="selected-clip" class="selected-clip" hidden>
+      <div><h3 id="selected-title"></h3><p class="note" id="selected-detail"></p></div>
+      <audio id="preview-player" controls preload="metadata" aria-label="Selected audio preview"></audio>
+    </div>
+    <div class="action-row"><p class="note">Analysis uses mono audio at 16 kHz and the first 4.04 s.<br>Short clips are repeated to fill that window.</p><button type="submit" id="run">Analyse audio <span aria-hidden="true">→</span></button></div>
+    <p class="error-message" id="error" role="alert" hidden></p>
+  </form>
+</section>
+
+<section id="processing" class="processing" aria-labelledby="processing-heading" hidden>
+  <div class="section-head"><h2 id="processing-heading"><span class="spinner" aria-hidden="true"></span> Analysis in progress</h2><span class="note" id="elapsed">0 s</span></div>
+  <ol class="steps" id="steps"><li data-step="upload">Upload / select</li><li data-step="audio">Prepare audio</li><li data-step="loading">Load models</li><li data-step="scoring">Score nine configurations</li><li data-step="visualizing">Render charts</li></ol>
+  <progress id="job-progress" max="100" value="0" aria-label="Analysis progress"></progress>
+  <p id="status" role="status" aria-live="polite">Preparing…</p>
+  <div id="live-results" class="live-results" aria-live="polite"></div>
+  <p class="note">First-time loading and CPU scoring may take longer. Progress reflects completed stages, not a time estimate.</p>
+</section>
+
+<section id="result" aria-labelledby="result-heading" tabindex="-1" hidden>
+  <div class="section-head"><div><h2 id="result-heading">Analysis results</h2><p class="note" id="clip-info"></p></div><button class="secondary" id="another" type="button">Analyse another clip ↑</button></div>
+  <div class="result-audio"><audio id="result-player" controls preload="none" aria-label="Original recording for these analysis results"></audio><p class="note">Original recording · the charts below describe its analysed 4.04-second window.</p></div>
+  <div class="result-summary"><div><p class="summary-label">Configuration votes</p><p class="verdict" id="verdict"></p><p class="note">These configurations share architectures and training data. The vote count is not a calibrated confidence.</p></div><div class="truth-panel"><p class="summary-label">Dataset label</p><p id="truth-value"></p><p class="note" id="truth-note"></p></div></div>
+  <div class="detector-cards" id="detector-cards"></div>
+  <div class="charts decision-comparison">
+    <figure><figcaption>This audio: all nine configuration decisions</figcaption><div class="canvas-box"><canvas id="margin-chart" role="img" aria-label="Standardised score distance from each decision threshold; values are in the result table below"></canvas></div><p class="note">Left of zero: predicted fake. At or right of zero: predicted real. Each row is a saved configuration. Distance is measured in standard deviations of held-out scores; it is not a probability or a model-accuracy measure.</p></figure>
+  </div>
+  <section class="reference-comparison" aria-labelledby="reference-heading">
+    <div class="section-head"><div><h3 id="reference-heading">Your audio compared with real and fake test clips</h3><p class="note">Each chart belongs to the named detector. The curves summarise its scores on labelled dataset recordings; the blue line marks its score for your selected audio.</p></div><label class="reference-select">Reference dataset<select id="dist-set"><option value="itw">In-the-Wild</option><option value="asv_eval">ASVspoof 2019 eval</option></select></label></div>
+    <div class="reference-key" aria-label="Chart legend"><span><i class="reference-line real"></i>Real dataset clips</span><span><i class="reference-line fake"></i>Fake dataset clips</span><span><i class="reference-line clip"></i>Your audio score</span><span><i class="reference-line threshold"></i>Decision threshold</span></div>
+    <p class="note reference-explanation">Horizontal axis: this detector’s score. Vertical axis: percentage of clips within each labelled class. Each model has its own score scale; use the nine-configuration decision chart above to compare threshold distances.</p>
+    <div class="charts reference-charts">
+      {% for r in runs %}<figure><figcaption>{{ r.name }} · {{ r.condition }}</figcaption><p class="reference-prediction" id="reference-prediction-{{ r.run }}"></p><div class="canvas-box"><canvas id="reference-chart-{{ r.run }}" role="img" aria-label="{{ r.name }} {{ r.condition }}: labelled real and fake dataset scores with your audio score and decision threshold"></canvas></div><p class="note" id="reference-note-{{ r.run }}"></p></figure>{% endfor %}
+    </div>
+    <p class="note">These reference distributions come from saved test predictions. They describe dataset scores, not the uploaded audio’s frequencies. Tail scores outside the displayed percentile range are grouped into edge bins.</p>
+  </section>
+  <h3>Scores and decision thresholds</h3><div class="table-scroll"><table><thead><tr id="result-head"></tr></thead><tbody id="rows"></tbody><caption id="result-caption"></caption></table></div>
+  <div class="charts audio-charts"><figure><figcaption>Waveform · analysed window</figcaption><canvas id="wave" class="wave" height="180" role="img" aria-label="Amplitude waveform of the analysed 4.04-second window"></canvas><p class="note">Time (s) · amplitude scaled to this window’s peak.</p></figure><figure><figcaption>Log-power spectrogram · analysed window</figcaption><img class="spectrogram" id="spectrogram" alt="Spectrogram showing time in seconds and frequency in kilohertz for the analysed audio"></figure></div>
+  <details class="analysis-details"><summary>How to read these results</summary><p>Score = real logit − fake logit. Each detector uses its own threshold, selected on ASVspoof development data. A score at or above that threshold predicts real speech. These predictions can be wrong.</p><p>All nine checkpoints contain trained weights. CSPT-v2 continues the original gated CSPT with channel augmentation; its In-the-Wild result is exploratory. For dataset samples, correctness is compared with the metadata label. For uploads, no verified label is available.</p><p>Saved study scores used GPU inference with mixed precision; this demo runs on CPU. CSPT scores can differ numerically, and LCNN features also depend on evaluation-batch composition. Near a threshold, a demo decision may differ from the saved study decision. Histogram tails beyond the displayed percentile range are grouped into the edge bins.</p></details>
+</section>
+<noscript><p class="error-message">Enable JavaScript to upload audio, view progress and analyse a recording.</p></noscript>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='charts.js') }}"></script>
+<script>const ENDPOINTS = {detect: {{ url_for('api_detect')|tojson }}, prepare: {{ url_for('api_prepare')|tojson }}, status: {{ url_for('api_status')|tojson }}, jobs: {{ url_for('api_job', job_id='__JOB__')|tojson }}, demoAudio: {{ url_for('demo_audio', clip='__CLIP__')|tojson }}}; const RUNS = {{ runs|tojson }}; const DEMOS = {{ demos|tojson }};</script>
+<script src="{{ url_for('static', filename='home.js') }}"></script>
+{% endblock %}

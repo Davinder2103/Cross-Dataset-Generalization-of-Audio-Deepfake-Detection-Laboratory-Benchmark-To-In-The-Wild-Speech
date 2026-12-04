@@ -1,0 +1,8 @@
+{
+  "run": "cspt_gated_channelaug_v2_seed1",
+  "best_sha256": "82aace511983ddcc2a8b57623bd811c24e1e4dd2e7d7d865ffaa2fb4020e6223",
+  "datasets": [
+    "asv_eval",
+    "itw"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "extension_id": "d1f60244922bfac7",
+  "model": "cspt",
+  "variant": "cspt_plain",
+  "seed": 1,
+  "parameters": 556546,
+  "best_epoch": 10,
+  "best_dev_eer": 0.0688912809472551,
+  "epoch_cap": 12,
+  "epochs_run": 12,
+  "world_size": 1,
+  "batch_per_gpu": 128,
+  "finished": true
+}

@@ -1,0 +1,42 @@
+
+<h2>The two datasets</h2>
+<p class="lede">ASVspoof 2019 LA is studio-quality read speech with known text-to-speech and voice-conversion attacks. In-the-Wild is Internet audio of public figures, with unknown generators, codecs and background noise. Their class balance differs sharply, which is why the study reports EER and AUC.</p>
+
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Set</th><th>Clips</th><th>Bona fide</th><th>Spoof</th><th>Bona fide share</th><th>Role</th></tr></thead>
+  <tbody>
+  {% set roles = {'train': 'fit the weights', 'dev': 'select checkpoint and threshold', 'eval': 'in-domain test (unseen attacks)', 'itw': 'out-of-domain test'} %}
+  {% set names = {'train': 'ASVspoof train', 'dev': 'ASVspoof dev', 'eval': 'ASVspoof eval', 'itw': 'In-the-Wild'} %}
+  {% for r in counts.itertuples() %}
+  <tr><td>{{ names[r.dataset] }}</td><td>{{ '{:,}'.format(r.total) }}</td><td>{{ '{:,}'.format(r.bonafide) }}</td><td>{{ '{:,}'.format(r.spoof) }}</td>
+    <td>{{ '%.1f' % (100 * r.bonafide / r.total) }} %</td><td class="muted">{{ roles[r.dataset] }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Clip duration</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr>{% for c in durations.columns %}<th>{{ c.replace('_', ' ') }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in durations.itertuples(index=False) %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  <caption>Seconds, per dataset and label (1 = bona fide). Evaluation uses the first 4.04 s; training uses its configured crop and augmentation policy.</caption>
+</table>
+</div>
+
+<h2>Attacks per ASVspoof split</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr>{% for c in attacks.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in attacks.itertuples(index=False) %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  <caption>“-” is bona fide speech. Evaluation attacks A07–A19 are mostly absent from training, so ASVspoof eval already tests unseen attacks.</caption>
+</table>
+</div>
+
+<h2>Figures from the study notebook</h2>
+<div class="plates">
+  {% for f in figures %}
+  <figure><figcaption>{{ f[:-4].replace('_', ' ') | capitalize }}</figcaption><img src="{{ url_for('figure', name=f) }}" alt="{{ f[:-4].replace('_', ' ') }}" loading="lazy"></figure>
+  {% endfor %}
+</div>

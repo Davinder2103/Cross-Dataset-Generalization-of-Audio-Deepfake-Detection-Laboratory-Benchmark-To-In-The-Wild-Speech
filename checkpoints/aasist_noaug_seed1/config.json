@@ -1,0 +1,19 @@
+{
+  "study_id": "8a91ac4edd8ec3ae",
+  "family": "aasist",
+  "augmentation": "noaug",
+  "seed": 1,
+  "world_size": 1,
+  "epochs_run": 12,
+  "epoch_cap": 15,
+  "batch_per_gpu": 32,
+  "best_epoch": 8,
+  "best_dev_eer": 0.01078731283207213,
+  "last_epoch_seconds": 259.3739439460005,
+  "total_train_seconds": 3058.789234204,
+  "peak_gpu_gib": 22.672813415527344,
+  "parameters": 297866,
+  "finished": true,
+  "training_precision": "BF16",
+  "effective_lr": 1.0557280900008414e-05
+}

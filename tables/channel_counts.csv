@@ -1,0 +1,5 @@
+dataset,channels,clips
+dev,1,24844
+eval,1,71237
+itw,1,31779
+train,1,25380

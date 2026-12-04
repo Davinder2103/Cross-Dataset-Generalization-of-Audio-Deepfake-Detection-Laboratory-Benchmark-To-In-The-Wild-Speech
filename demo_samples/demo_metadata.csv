@@ -1,0 +1,21 @@
+demo_file,dataset,truth,file,attack,speaker,duration_s,sample_rate,score_aasist_aug_seed1,score_aasist_noaug_seed1,score_lcnn_aug_seed1,score_lcnn_noaug_seed1,score_ssl_aug_seed1,score_ssl_noaug_seed1
+asvspoof2019_la_eval/bonafide/LA_E_7252577.wav,asvspoof2019_la_eval,bonafide,LA_E_7252577,-,LA_0030,3.37,16000,7.35546875,11.2421875,9.578125,2.873046875,15.859375,19.46875
+asvspoof2019_la_eval/bonafide/LA_E_5376768.wav,asvspoof2019_la_eval,bonafide,LA_E_5376768,-,LA_0051,3.11,16000,7.34765625,9.984375,9.6484375,4.1328125,14.3125,18.75
+asvspoof2019_la_eval/bonafide/LA_E_4943653.wav,asvspoof2019_la_eval,bonafide,LA_E_4943653,-,LA_0045,3.19,16000,8.453125,11.859375,10.65625,6.625,16.46875,20.375
+asvspoof2019_la_eval/bonafide/LA_E_6365150.wav,asvspoof2019_la_eval,bonafide,LA_E_6365150,-,LA_0046,3.71,16000,7.14453125,10.234375,4.18359375,2.939453125,15.859375,19.125
+asvspoof2019_la_eval/bonafide/LA_E_9600734.wav,asvspoof2019_la_eval,bonafide,LA_E_9600734,-,LA_0036,4.14,16000,8.1015625,10.0703125,5.53125,0.34033203125,16.421875,20.34375
+asvspoof2019_la_eval/spoof/LA_E_6934985.wav,asvspoof2019_la_eval,spoof,LA_E_6934985,A07,LA_0010,4.14,16000,-5.5078125,0.50732421875,0.12322998046875,-9.359375,2.677734375,1.8671875
+asvspoof2019_la_eval/spoof/LA_E_7756324.wav,asvspoof2019_la_eval,spoof,LA_E_7756324,A08,LA_0042,3.08,16000,-1.7109375,-1.6533203125,-4.84765625,-9.015625,0.6708984375,-9.3828125
+asvspoof2019_la_eval/spoof/LA_E_6778439.wav,asvspoof2019_la_eval,spoof,LA_E_6778439,A09,LA_0032,2.25,16000,-9.0546875,-8.7578125,-13.40625,-18.3125,-0.335693359375,-10.0078125
+asvspoof2019_la_eval/spoof/LA_E_8720279.wav,asvspoof2019_la_eval,spoof,LA_E_8720279,A10,LA_0042,2.56,16000,-3.15234375,1.421875,1.8955078125,-5.16796875,8.359375,13.09375
+asvspoof2019_la_eval/spoof/LA_E_4106133.wav,asvspoof2019_la_eval,spoof,LA_E_4106133,A11,LA_0008,5.51,16000,-5.39453125,-2.27734375,0.80078125,-4.0390625,10.5703125,14.65625
+in_the_wild/bonafide/3975.wav,in_the_wild,bonafide,3975.wav,,2Pac,4.29,16000,-6.09375,-4.75390625,3.40625,-5.59765625,11.7734375,10.5703125
+in_the_wild/bonafide/8316.wav,in_the_wild,bonafide,8316.wav,,Adam Driver,3.23,16000,-0.52734375,3.16796875,-0.472412109375,-20.109375,12.484375,14.8359375
+in_the_wild/bonafide/31777.wav,in_the_wild,bonafide,31777.wav,,Alan Watts,1.58,16000,2.650390625,4.87109375,5.984375,-9.3046875,9.9140625,12.4375
+in_the_wild/bonafide/30184.wav,in_the_wild,bonafide,30184.wav,,Alec Guinness,2.69,16000,-0.375,3.1640625,8.1015625,-0.82421875,11.28125,12.984375
+in_the_wild/bonafide/21991.wav,in_the_wild,bonafide,21991.wav,,Alexandria Ocasio-Cortez,6.97,16000,-1.970703125,1.8984375,-1.5859375,-12.7421875,13.078125,15.828125
+in_the_wild/spoof/18813.wav,in_the_wild,spoof,18813.wav,,2Pac,3.12,16000,-9.859375,-6.0078125,1.65234375,-1.978515625,-6.2734375,-10.65625
+in_the_wild/spoof/26988.wav,in_the_wild,spoof,26988.wav,,Adam Driver,2.27,16000,0.61572265625,4.515625,6.0859375,-7.109375,-0.857421875,-1.25
+in_the_wild/spoof/11096.wav,in_the_wild,spoof,11096.wav,,Alan Watts,7.21,16000,5.453125,7.15625,4.6796875,8.5390625,10.28125,-3.564453125
+in_the_wild/spoof/372.wav,in_the_wild,spoof,372.wav,,Alec Guinness,4.71,16000,1.080078125,4.890625,7.5078125,9.390625,7.28515625,-8.171875
+in_the_wild/spoof/3127.wav,in_the_wild,spoof,3127.wav,,Alexandria Ocasio-Cortez,9.71,16000,-3.890625,1.275390625,-2.142578125,-3.4921875,6.9296875,7.0
