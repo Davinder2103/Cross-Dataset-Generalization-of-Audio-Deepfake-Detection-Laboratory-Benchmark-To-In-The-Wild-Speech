@@ -1,6 +1,6 @@
 # Cross-Dataset Generalization of Audio Deepfake Detection: Laboratory Benchmark to In-The-Wild Speech
 
-1. Introduction
+## Introduction
 
 Audio deepfake technology has advanced rapidly with the development of artificial intelligence and deep learning, making it increasingly difficult to distinguish between genuine human speech and AI-generated or manipulated audio. Although existing audio deepfake detection systems demonstrate promising performance on controlled laboratory datasets, their effectiveness may decrease when applied to real-world speech recordings.
 
@@ -8,13 +8,13 @@ This research investigates the cross-dataset generalization of audio deepfake de
 
 The project evaluates and compares several deep learning-based detection architectures, including Light Convolutional Neural Network (LCNN), Audio Anti-Spoofing using Integrated Spectro-Temporal features (AASIST), XLS-R Self-Supervised Learning (SSL), and CSPT, a proposed model developed as part of this research. It also examines the influence of data augmentation on model performance and generalization.
 
-2. Purpose of This Repository
+## Purpose of This Repository
 
 This GitHub repository provides the source code, trained model checkpoints, experimental results, evaluation outputs, and a web-based demonstration application developed for this research.
 
 The repository aims to provide transparency regarding the experimental implementation and allow other researchers and interested users to explore the released detection models and experimental materials.
 
-3. Main Components of the Released Code
+## Main Components of the Released Code
 
 The released project includes:
 
@@ -23,7 +23,7 @@ Experimental Notebook: A Jupyter Notebook containing the main experimental workf
 Evaluation Results: Saved scores, tables, and figures generated during the experiments.
 Demo Audio Samples: Example audio recordings for demonstration purposes.
 Web Application: A Flask-based application that allows users to interact with the audio deepfake detection system.
-4. Research Contribution
+## Research Contribution
 
 The main focus of this research is to investigate the generalization capabilities and limitations of audio deepfake detection models across different datasets and recording conditions.
 
